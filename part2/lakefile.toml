@@ -1,0 +1,10 @@
+name = "calculator-go-proof"
+defaultTargets = ["CalcProof"]
+
+[[require]]
+name = "perennial"
+git = "https://github.com/mit-pdos/perennial"
+rev = "c8f01164b6c8ce716c83c088170a53f1923078b3"
+
+[[lean_lib]]
+name = "CalcProof"
