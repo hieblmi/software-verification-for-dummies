@@ -1,0 +1,8 @@
+name = "calculator"
+defaultTargets = ["Proofs"]
+
+[[lean_lib]]
+name = "Calculator"
+
+[[lean_lib]]
+name = "Proofs"
