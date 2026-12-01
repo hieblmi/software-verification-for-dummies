@@ -1,6 +1,6 @@
 # Software Verification for Dummies
 
-*How to read a proof in Lean*
+*Part 1 · How to read a proof in Lean*
 
 An AI assistant writes a Go calculator. It can add, subtract, multiply, and divide. The first three operations return a number. Division has one extra decision to make. What should the calculator do when someone asks for `8 ÷ 0`?
 

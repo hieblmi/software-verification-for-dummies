@@ -1,6 +1,6 @@
 # Software Verification for Dummies
 
-*How to read a proof in Lean*
+## Part 1 · How to read a proof in Lean
 
 Eight divided by two gives four. Eight divided by zero gives an error. If an AI assistant says it has proved division works, which of those promises did it check?
 
