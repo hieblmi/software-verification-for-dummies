@@ -26,13 +26,6 @@ document.addEventListener('keydown', event => {
   }
 });
 
-// Before the series had a contents page, Part 1 lived at index.html.
-if (!part && location.hash) {
-  const oldLink = Array.from(document.querySelectorAll('.contents-part:first-of-type a'))
-    .find(link => link.hash && link.hash === location.hash);
-  if (oldLink) location.replace(oldLink.href);
-}
-
 if (part) {
   const links = Array.from(nav.querySelectorAll('[data-section]'));
   const sections = links.map(link => document.getElementById(link.dataset.section));

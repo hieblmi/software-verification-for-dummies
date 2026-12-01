@@ -58,7 +58,7 @@ function sidebar(current) {
     <button class="menu-button" aria-expanded="false" aria-controls="series-nav" type="button" hidden>
       <span class="menu-action">Contents</span><span class="mobile-location">${currentLabel}</span></button>
     <nav id="series-nav" aria-label="Series navigation">
-      <a class="toc-link" href="index.html"${current ? '' : ' aria-current="page"'}>Table of contents</a>
+      <a class="toc-link" href="contents.html"${current ? '' : ' aria-current="page"'}>Table of contents</a>
       ${parts.map(part => `<div class="nav-part">
         <a class="part-link" href="${part.file}"${part === current ? ' aria-current="page"' : ''}>
         <span class="part-number">Part ${part.number}</span>${escape(part.title)}</a>
@@ -80,9 +80,10 @@ ${current ? `<a href="part-${current.number}.pdf">Read PDF</a>` : ''}<a href="${
 }
 
 fs.mkdirSync(output, { recursive: true });
-fs.writeFileSync(output + '/index.html', page(null));
+fs.writeFileSync(output + '/contents.html', page(null));
 for (const part of parts) {
   fs.writeFileSync(output + '/' + part.file, page(part));
   fs.copyFileSync(part.pdf, `${output}/part-${part.number}.pdf`);
 }
+fs.copyFileSync(output + '/' + parts[0].file, output + '/index.html');
 for (const asset of ['style.css', 'navigation.js']) fs.copyFileSync(asset, output + '/' + asset);
